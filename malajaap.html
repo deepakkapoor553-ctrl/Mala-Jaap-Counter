@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Mala Jaap · Glass (Optimized)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== LIGHTWEIGHT GLASS THEME ===== */
+        :root {
+            --bg: rgba(242, 237, 232, 0.40);
+            --bg-app: rgba(255, 255, 255, 0.35);
+            --bg-card: rgba(255, 255, 255, 0.40);
+            --bg-solid: rgba(255, 255, 255, 0.20);
+            --text: #1e1814;
+            --text-secondary: #5a4c40;
+            --text-muted: #8a7a6a;
+            --border: rgba(255, 255, 255, 0.30);
+            --shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.03);
+            --bead-active: #c4926a;
+            --bead-inactive: #ddd0c4;
+            --bead-glow: rgba(196, 146, 106, 0.20);
+            --accent: #b8865b;
+            --ring: #d4c5b8;
+            --radius: 28px;
+            --radius-sm: 14px;
+            --font: 'Inter', sans-serif;
+            --blur: 8px;
+        }
+        [data-theme="dark"] {
+            --bg: rgba(18, 16, 14, 0.50);
+            --bg-app: rgba(28, 24, 20, 0.45);
+            --bg-card: rgba(40, 36, 32, 0.45);
+            --bg-solid: rgba(30, 27, 24, 0.30);
+            --text: #ede6de;
+            --text-secondary: #b8ab9e;
+            --text-muted: #7a6e62;
+            --border: rgba(255,255,255,0.08);
+            --shadow: 0 12px 40px rgba(0,0,0,0.40);
+            --bead-active: #d4a373;
+            --bead-inactive: #3a322c;
+            --bead-glow: rgba(212,163,115,0.15);
+            --accent: #d4a373;
+            --ring: #3a322c;
+        }
+        [data-theme="spiritual"] {
+            --bg: rgba(22,15,11,0.60);
+            --bg-app: rgba(32,24,18,0.50);
+            --bg-card: rgba(48,38,30,0.50);
+            --bg-solid: rgba(36,28,22,0.35);
+            --text: #f0e2d0;
+            --text-secondary: #c9b49a;
+            --text-muted: #8a765e;
+            --border: rgba(212,163,115,0.12);
+            --shadow: 0 12px 40px rgba(0,0,0,0.50);
+            --bead-active: #e8b86d;
+            --bead-inactive: #3a2c1e;
+            --bead-glow: rgba(232,184,109,0.15);
+            --accent: #e8b86d;
+            --ring: #3a2c1e;
+        }
+        [data-theme="serene"] {
+            --bg: rgba(232,240,244,0.40);
+            --bg-app: rgba(255,255,255,0.35);
+            --bg-card: rgba(255,255,255,0.40);
+            --bg-solid: rgba(255,255,255,0.20);
+            --text: #1a2a3a;
+            --text-secondary: #4a6a7a;
+            --text-muted: #7a9aaa;
+            --border: rgba(255,255,255,0.30);
+            --shadow: 0 12px 40px rgba(0,40,60,0.06);
+            --bead-active: #5b9bb5;
+            --bead-inactive: #c8dce6;
+            --bead-glow: rgba(91,155,181,0.15);
+            --accent: #5b9bb5;
+            --ring: #b8d0da;
+        }
+        [data-theme="nature"] {
+            --bg: rgba(234,243,232,0.40);
+            --bg-app: rgba(255,255,255,0.35);
+            --bg-card: rgba(255,255,255,0.40);
+            --bg-solid: rgba(255,255,255,0.20);
+            --text: #1a2e1a;
+            --text-secondary: #4a6a4a;
+            --text-muted: #7a9a7a;
+            --border: rgba(255,255,255,0.30);
+            --shadow: 0 12px 40px rgba(20,50,20,0.05);
+            --bead-active: #6a9a5a;
+            --bead-inactive: #c8dcc0;
+            --bead-glow: rgba(106,154,90,0.15);
+            --accent: #6a9a5a;
+            --ring: #bcd0b4;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: background 0.3s;
+        }
+        .app {
+            width: 100%;
+            max-width: 460px;
+            background: var(--bg-app);
+            backdrop-filter: blur(var(--blur));
+            -webkit-backdrop-filter: blur(var(--blur));
+            border-radius: var(--radius);
+            padding: 20px 16px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .app::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -30%;
+            width: 160%;
+            height: 160%;
+            background: radial-gradient(circle at 30% 20%, var(--bead-glow), transparent 60%);
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* Header */
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; position:relative; z-index:2; }
+        .header-left { display: flex; align-items: center; gap: 8px; }
+        .logo { font-size: 20px; color: var(--accent); }
+        .app-name { font-size: 16px; font-weight: 600; color: var(--text); }
+        .theme-selector { display: flex; gap: 3px; background: var(--bg-solid); backdrop-filter: blur(6px); padding: 2px 4px; border-radius: 30px; border:1px solid var(--border); }
+        .theme-btn { width: 24px; height:24px; border-radius:50%; border:2px solid transparent; cursor:pointer; transition:0.2s; background:transparent; padding:0; display:flex; align-items:center; justify-content:center; }
+        .theme-btn:hover { transform:scale(1.1); }
+        .theme-btn.active { border-color: var(--accent); box-shadow: 0 0 16px var(--bead-glow); }
+        .theme-btn .dot { width: 14px; height:14px; border-radius:50%; display:block; border:1px solid rgba(255,255,255,0.1); }
+        .theme-btn[data-theme="light"] .dot { background:#f2ede8; border-color:#d4c5b8; }
+        .theme-btn[data-theme="dark"] .dot { background:#12100e; border-color:#3a322c; }
+        .theme-btn[data-theme="spiritual"] .dot { background:#160f0b; border-color:#e8b86d; }
+        .theme-btn[data-theme="serene"] .dot { background:#e8f0f4; border-color:#5b9bb5; }
+        .theme-btn[data-theme="nature"] .dot { background:#eaf3e8; border-color:#6a9a5a; }
+
+        /* Mantra */
+        .mantra-section { position:relative; z-index:2; margin-bottom:12px; }
+        .mantra-box { background: var(--bg-card); backdrop-filter: blur(8px); border-radius: var(--radius-sm); padding: 12px 16px; border:1px solid var(--border); text-align:center; min-height:70px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow: var(--shadow-sm); }
+        .mantra-label { font-size:9px; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); font-weight:600; margin-bottom:2px; }
+        .mantra-text { font-size:20px; font-weight:600; color:var(--text); line-height:1.3; min-height:1.8em; display:flex; align-items:center; justify-content:center; letter-spacing:0.2px; }
+        .mantra-nav { display:flex; gap:10px; justify-content:center; margin-top:8px; }
+        .mantra-nav-btn { width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--bg-solid); backdrop-filter:blur(6px); color:var(--text-secondary); cursor:pointer; transition:0.2s; display:flex; align-items:center; justify-content:center; font-size:13px; box-shadow:var(--shadow-sm); }
+        .mantra-nav-btn:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+        .mantra-indicators { display:flex; gap:5px; justify-content:center; margin-top:6px; }
+        .mantra-dot { width:5px; height:5px; border-radius:50%; background:var(--text-muted); opacity:0.25; transition:0.3s; }
+        .mantra-dot.active { opacity:1; background:var(--accent); width:16px; border-radius:3px; }
+
+        /* Canvas */
+        .mala-wrapper { position:relative; z-index:2; display:flex; justify-content:center; margin:0 0 6px; touch-action:none; }
+        #malaCanvas { width:100%; max-width:360px; height:auto; aspect-ratio:1/1; cursor:pointer; border-radius:50%; display:block; touch-action:none; will-change:transform; background:transparent; }
+
+        /* Stats */
+        .stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin:8px 0 12px; position:relative; z-index:2; }
+        .stat-item { background:var(--bg-card); backdrop-filter:blur(8px); border-radius:var(--radius-sm); padding:8px 4px; text-align:center; border:1px solid var(--border); box-shadow:var(--shadow-sm); }
+        .stat-item .label { font-size:8px; text-transform:uppercase; letter-spacing:0.6px; color:var(--text-muted); font-weight:600; display:block; margin-bottom:1px; }
+        .stat-item .value { font-size:22px; font-weight:700; color:var(--text); line-height:1.1; font-variant-numeric:tabular-nums; }
+        .stat-item .value .suffix { font-size:12px; font-weight:400; color:var(--text-muted); margin-left:1px; }
+        .stat-item .value.timer { font-size:18px; letter-spacing:0.3px; }
+
+        /* Controls */
+        .controls { display:flex; gap:8px; justify-content:center; position:relative; z-index:2; flex-wrap:wrap; }
+        .btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:8px 16px; border-radius:30px; border:1px solid var(--border); background:var(--bg-solid); backdrop-filter:blur(6px); color:var(--text-secondary); font-family:var(--font); font-size:12px; font-weight:500; cursor:pointer; transition:0.2s; box-shadow:var(--shadow-sm); user-select:none; min-width:36px; }
+        .btn:hover { transform:translateY(-1px); background:var(--bg-card); }
+        .btn:active { transform:scale(0.95); }
+        .btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+        .btn-accent:hover { background:var(--accent-dark); border-color:var(--accent-dark); }
+        .btn-outline { background:transparent; }
+        .btn-outline:hover { background:var(--bg-card); }
+        .btn-danger { border-color:rgba(200,80,80,0.15); color:#c85050; }
+        .btn-danger:hover { background:rgba(200,80,80,0.05); }
+
+        /* Footer */
+        .footer { display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:11px; color:var(--text-muted); position:relative; z-index:2; }
+        .footer .total-rounds { display:flex; align-items:center; gap:4px; font-weight:500; }
+        .footer .total-rounds i { color:var(--accent); }
+        .completion-badge { display:none; align-items:center; gap:4px; padding:2px 12px 2px 8px; border-radius:30px; background:rgba(212,163,115,0.10); color:var(--accent); font-weight:600; font-size:10px; border:1px solid rgba(212,163,115,0.10); animation:glow-pulse 2s infinite; }
+        .completion-badge.show { display:inline-flex; }
+        @keyframes glow-pulse { 0%,100%{ box-shadow:0 0 6px rgba(212,163,115,0.05); } 50%{ box-shadow:0 0 16px rgba(212,163,115,0.12); } }
+
+        /* Responsive */
+        @media (max-width:420px) {
+            .app { padding:14px 10px 18px; border-radius:22px; }
+            .mantra-text { font-size:17px; }
+            .stat-item .value { font-size:18px; }
+            .stat-item .value.timer { font-size:15px; }
+            .btn { padding:6px 12px; font-size:11px; min-width:32px; }
+            #malaCanvas { max-width:280px; }
+            .theme-btn { width:20px; height:20px; }
+            .theme-btn .dot { width:11px; height:11px; }
+        }
+        @media (max-width:360px) {
+            #malaCanvas { max-width:220px; }
+            .mantra-text { font-size:15px; }
+        }
+
+        /* remove ripple */
+        .ripple { display:none; }
+    </style>
+</head>
+<body>
+
+<div class="app" id="app">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <span class="logo">🕉️</span>
+            <span class="app-name">Mala Jaap</span>
+        </div>
+        <div class="header-controls">
+            <div class="theme-selector" id="themeSelector">
+                <button class="theme-btn active" data-theme="light"><span class="dot"></span></button>
+                <button class="theme-btn" data-theme="dark"><span class="dot"></span></button>
+                <button class="theme-btn" data-theme="spiritual"><span class="dot"></span></button>
+                <button class="theme-btn" data-theme="serene"><span class="dot"></span></button>
+                <button class="theme-btn" data-theme="nature"><span class="dot"></span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mantra -->
+    <section class="mantra-section">
+        <div class="mantra-box">
+            <span class="mantra-label">• current mantra •</span>
+            <div class="mantra-text" id="mantraText">Om Hanumate Namah</div>
+        </div>
+        <div class="mantra-nav">
+            <button class="mantra-nav-btn" id="prevMantra"><i class="fas fa-chevron-left"></i></button>
+            <button class="mantra-nav-btn" id="nextMantra"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="mantra-indicators" id="mantraIndicators">
+            <span class="mantra-dot active"></span>
+            <span class="mantra-dot"></span>
+            <span class="mantra-dot"></span>
+        </div>
+    </section>
+
+    <!-- Mala -->
+    <div class="mala-wrapper">
+        <canvas id="malaCanvas" width="600" height="600"></canvas>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-item">
+            <span class="label">Jaap</span>
+            <span class="value" id="counterDisplay">0 <span class="suffix">/108</span></span>
+        </div>
+        <div class="stat-item">
+            <span class="label">Timer</span>
+            <span class="value timer" id="timerDisplay">00:00</span>
+        </div>
+        <div class="stat-item">
+            <span class="label">Rounds</span>
+            <span class="value" id="roundsDisplay">0</span>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button class="btn btn-outline btn-danger" id="resetBtn"><i class="fas fa-undo"></i> Reset</button>
+        <button class="btn btn-accent" id="completeBtn"><i class="fas fa-check"></i> Complete</button>
+        <button class="btn btn-outline" id="timerToggleBtn">
+            <i class="fas fa-play" id="timerIcon"></i> <span id="timerLabel">Start</span>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <span class="total-rounds"><i class="fas fa-circle"></i> Total: <span id="totalJaapsDisplay">0</span></span>
+        <span class="completion-badge" id="completionBadge"><i class="fas fa-check-circle"></i> Round Complete 🕉️</span>
+        <span>⏱️ <span id="sessionTimeDisplay">00:00</span></span>
+    </div>
+</div>
+
+<script>
+    (function(){
+        'use strict';
+
+        // ---- DOM refs ----
+        const canvas = document.getElementById('malaCanvas');
+        const ctx = canvas.getContext('2d');
+        const counterDisplay = document.getElementById('counterDisplay');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const roundsDisplay = document.getElementById('roundsDisplay');
+        const totalJaapsDisplay = document.getElementById('totalJaapsDisplay');
+        const sessionTimeDisplay = document.getElementById('sessionTimeDisplay');
+        const completionBadge = document.getElementById('completionBadge');
+        const mantraText = document.getElementById('mantraText');
+        const mantraIndicators = document.getElementById('mantraIndicators');
+        const prevMantraBtn = document.getElementById('prevMantra');
+        const nextMantraBtn = document.getElementById('nextMantra');
+        const resetBtn = document.getElementById('resetBtn');
+        const completeBtn = document.getElementById('completeBtn');
+        const timerToggleBtn = document.getElementById('timerToggleBtn');
+        const timerIcon = document.getElementById('timerIcon');
+        const timerLabel = document.getElementById('timerLabel');
+        const themeSelector = document.getElementById('themeSelector');
+        const themeBtns = themeSelector.querySelectorAll('.theme-btn');
+
+        const TOTAL_BEADS = 108;
+        const MANTRA_LIST = [
+            'Om Hanumate Namah',
+            'Shree Ram Jai Ram Jai Jai Ram',
+            'Om Brim Brihaspataye Namah'
+        ];
+
+        // ---- State ----
+        let count = 0;
+        let totalJaaps = 0;
+        let rounds = 0;
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let currentMantraIndex = 0;
+        let inactivityTimer = null;
+        const INACTIVITY_DELAY = 3000;
+
+        // ---- Canvas sizing (optimized) ----
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            const size = Math.floor(rect.width || 340);
+            canvas.width = size * 2;
+            canvas.height = size * 2;
+            canvas.style.width = size + 'px';
+            canvas.style.height = size + 'px';
+            drawMala();
+        }
+
+        // ---- Drawing (lightweight) ----
+        function drawMala() {
+            const w = canvas.width, h = canvas.height;
+            const size = Math.min(w, h);
+            const cx = w/2, cy = h/2;
+            const radius = size * 0.38;
+            const beadRadius = size * 0.044;
+            const style = getComputedStyle(document.documentElement);
+            const activeColor = style.getPropertyValue('--bead-active').trim() || '#c4926a';
+            const inactiveColor = style.getPropertyValue('--bead-inactive').trim() || '#ddd0c4';
+            const glowColor = style.getPropertyValue('--bead-glow').trim() || 'rgba(196,146,106,0.20)';
+            const ringColor = style.getPropertyValue('--ring').trim() || '#d4c5b8';
+            const textColor = style.getPropertyValue('--text').trim() || '#1e1814';
+
+            ctx.clearRect(0, 0, w, h);
+
+            // subtle glow (one radial gradient)
+            const grad = ctx.createRadialGradient(cx, cy, radius*0.5, cx, cy, radius*1.1);
+            grad.addColorStop(0, 'transparent');
+            grad.addColorStop(0.7, 'transparent');
+            grad.addColorStop(1, glowColor);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius*1.1, 0, Math.PI*2);
+            ctx.fill();
+
+            // outer ring
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius + beadRadius*1.4, 0, Math.PI*2);
+            ctx.strokeStyle = ringColor;
+            ctx.lineWidth = size * 0.008;
+            ctx.globalAlpha = 0.2;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+
+            // beads (simplified, no heavy shadows)
+            for (let i=0; i<TOTAL_BEADS; i++) {
+                const angle = (i/TOTAL_BEADS)*Math.PI*2 - Math.PI/2;
+                const x = cx + radius*Math.cos(angle);
+                const y = cy + radius*Math.sin(angle);
+                const isActive = i < count;
+                const color = isActive ? activeColor : inactiveColor;
+                const r = isActive ? beadRadius*1.1 : beadRadius;
+
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI*2);
+                ctx.fillStyle = color;
+                ctx.fill();
+
+                // tiny highlight for active beads (without shadow)
+                if (isActive) {
+                    const hl = ctx.createRadialGradient(x - r*0.25, y - r*0.25, 0, x, y, r);
+                    hl.addColorStop(0, 'rgba(255,255,255,0.25)');
+                    hl.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI*2);
+                    ctx.fillStyle = hl;
+                    ctx.fill();
+                }
+            }
+
+            // center
+            const centerR = size * 0.05;
+            ctx.beginPath();
+            ctx.arc(cx, cy, centerR, 0, Math.PI*2);
+            ctx.fillStyle = activeColor;
+            ctx.globalAlpha = 0.15;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.beginPath();
+            ctx.arc(cx, cy, centerR*0.4, 0, Math.PI*2);
+            ctx.fillStyle = activeColor;
+            ctx.globalAlpha = 0.5;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
+            // center number
+            ctx.fillStyle = textColor;
+            ctx.font = `600 ${size*0.045}px Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(count, cx, cy + size*0.002);
+
+            // completion ring (light)
+            if (count === TOTAL_BEADS) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius + beadRadius*1.8, 0, Math.PI*2);
+                ctx.strokeStyle = activeColor;
+                ctx.lineWidth = size * 0.005;
+                ctx.globalAlpha = 0.4;
+                ctx.setLineDash([size*0.015, size*0.02]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.globalAlpha = 1;
+            }
+
+            // ---- update UI ----
+            counterDisplay.innerHTML = `${count} <span class="suffix">/108</span>`;
+            roundsDisplay.textContent = rounds;
+            totalJaapsDisplay.textContent = totalJaaps;
+            if (count === TOTAL_BEADS) completionBadge.classList.add('show');
+            else completionBadge.classList.remove('show');
+        }
+
+        // ---- Theme ----
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeBtns.forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+            localStorage.setItem('mala-theme', theme);
+            requestAnimationFrame(drawMala);
+        }
+        themeBtns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+        const savedTheme = localStorage.getItem('mala-theme');
+        setTheme(savedTheme || 'light');
+
+        // ---- Mantra ----
+        function updateMantra(index) {
+            currentMantraIndex = (index + MANTRA_LIST.length) % MANTRA_LIST.length;
+            mantraText.textContent = MANTRA_LIST[currentMantraIndex];
+            const dots = mantraIndicators.querySelectorAll('.mantra-dot');
+            dots.forEach((d,i) => d.classList.toggle('active', i === currentMantraIndex));
+            localStorage.setItem('mala-mantra', String(currentMantraIndex));
+        }
+        const savedMantra = localStorage.getItem('mala-mantra');
+        updateMantra(savedMantra ? parseInt(savedMantra,10) : 0);
+        prevMantraBtn.addEventListener('click', ()=>updateMantra(currentMantraIndex-1));
+        nextMantraBtn.addEventListener('click', ()=>updateMantra(currentMantraIndex+1));
+
+        // ---- Timer ----
+        function formatTime(sec){ const m=String(Math.floor(sec/60)).padStart(2,'0'); const s=String(sec%60).padStart(2,'0'); return m+':'+s; }
+        function updateTimerDisplay(){ timerDisplay.textContent = formatTime(timerSeconds); sessionTimeDisplay.textContent = formatTime(timerSeconds); }
+        function timerTick(){ timerSeconds++; updateTimerDisplay(); }
+
+        function startTimer(){
+            if(isTimerRunning) return;
+            isTimerRunning = true;
+            timerInterval = setInterval(timerTick, 1000);
+            timerIcon.className = 'fas fa-pause';
+            timerLabel.textContent = 'Pause';
+        }
+        function pauseTimer(){
+            if(!isTimerRunning) return;
+            isTimerRunning = false;
+            clearInterval(timerInterval); timerInterval = null;
+            timerIcon.className = 'fas fa-play';
+            timerLabel.textContent = 'Resume';
+        }
+        function toggleTimer(){ isTimerRunning ? pauseTimer() : startTimer(); }
+        function resetTimer(){ pauseTimer(); timerSeconds=0; updateTimerDisplay(); timerIcon.className='fas fa-play'; timerLabel.textContent='Start'; }
+
+        timerToggleBtn.addEventListener('click', toggleTimer);
+
+        function handleTimerAuto(){
+            if(!isTimerRunning && count>0) startTimer();
+            clearTimeout(inactivityTimer);
+            if(isTimerRunning){
+                inactivityTimer = setTimeout(()=>{
+                    if(count>0 && isTimerRunning){ pauseTimer(); timerIcon.className='fas fa-play'; timerLabel.textContent='Resume'; }
+                }, INACTIVITY_DELAY);
+            }
+        }
+
+        // ---- Counter ----
+        function updateCount(newCount){
+            let val = Math.max(0, Math.min(TOTAL_BEADS, newCount));
+            if(val === TOTAL_BEADS && count < TOTAL_BEADS){
+                totalJaaps += 1;
+                rounds += 1;
+            }
+            count = val;
+            drawMala();
+            saveState();
+            handleTimerAuto();
+            if(count===0 && isTimerRunning){ pauseTimer(); timerIcon.className='fas fa-play'; timerLabel.textContent='Start'; }
+        }
+        function increment(amount){
+            if(count === TOTAL_BEADS) count = 0;
+            updateCount(count + amount);
+        }
+        function decrement(amount){
+            if(count===0) return;
+            updateCount(count - amount);
+        }
+
+        // ---- Complete (fixed) ----
+        function completeRound(){
+            if(count === 0){
+                alert('You haven\'t started any jaap yet!');
+                return;
+            }
+            if(count < TOTAL_BEADS){
+                alert(`You have only completed ${count} jaaps. Need ${TOTAL_BEADS - count} more to finish this round.`);
+                return;
+            }
+            // count === 108 → reset to start new round
+            count = 0;
+            drawMala();
+            saveState();
+            handleTimerAuto();
+        }
+
+        function resetAll(){
+            if(count===0 && totalJaaps===0 && timerSeconds===0) return;
+            if(!confirm('Reset all counters & timer?')) return;
+            count=0; totalJaaps=0; rounds=0;
+            resetTimer();
+            drawMala();
+            saveState();
+        }
+
+        // ---- Canvas interaction (tap anywhere → +1) ----
+        function handleTap(clientX, clientY){
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const mx = (clientX - rect.left) * scaleX;
+            const my = (clientY - rect.top) * scaleY;
+            const cx = canvas.width/2, cy = canvas.height/2;
+            const size = Math.min(canvas.width, canvas.height);
+            const radius = size * 0.38;
+            const beadRadius = size * 0.044;
+            const dist = Math.sqrt((mx-cx)**2 + (my-cy)**2);
+
+            if(dist < radius * 0.15){
+                resetAll();
+                return;
+            }
+            if(dist < radius + beadRadius * 3.5){
+                increment(1);
+            }
+        }
+
+        canvas.addEventListener('click', (e)=>handleTap(e.clientX, e.clientY));
+        canvas.addEventListener('touchstart', (e)=>{
+            e.preventDefault();
+            const touch = e.touches[0];
+            handleTap(touch.clientX, touch.clientY);
+        }, {passive:false});
+
+        // ---- Keyboard shortcuts ----
+        document.addEventListener('keydown', (e)=>{
+            if(e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA') return;
+            if(e.key==='ArrowRight' || e.key==='=' || e.key==='+'){ e.preventDefault(); increment(1); }
+            else if(e.key==='ArrowLeft' || e.key==='-'){ e.preventDefault(); decrement(1); }
+            else if(e.key==='r' || e.key==='R'){ e.preventDefault(); resetAll(); }
+            else if(e.key===' '){ e.preventDefault(); toggleTimer(); }
+            else if(e.key==='ArrowUp'){ e.preventDefault(); increment(5); }
+            else if(e.key==='ArrowDown'){ e.preventDefault(); decrement(5); }
+            else if(e.key==='c' || e.key==='C'){ e.preventDefault(); completeRound(); }
+            else if(e.key==='n' || e.key==='N'){ e.preventDefault(); nextMantra(); }
+            else if(e.key==='p' || e.key==='P'){ e.preventDefault(); prevMantra(); }
+        });
+
+        // ---- Storage ----
+        function saveState(){
+            try {
+                localStorage.setItem('mala-count', String(count));
+                localStorage.setItem('mala-total', String(totalJaaps));
+                localStorage.setItem('mala-rounds', String(rounds));
+                localStorage.setItem('mala-timer', String(timerSeconds));
+            } catch(_) {}
+        }
+        function loadState(){
+            try {
+                const c = localStorage.getItem('mala-count');
+                const t = localStorage.getItem('mala-total');
+                const r = localStorage.getItem('mala-rounds');
+                const tm = localStorage.getItem('mala-timer');
+                if(c !== null) count = Math.min(TOTAL_BEADS, Math.max(0, parseInt(c,10)||0));
+                if(t !== null) totalJaaps = parseInt(t,10)||0;
+                if(r !== null) rounds = parseInt(r,10)||0;
+                if(tm !== null) timerSeconds = parseInt(tm,10)||0;
+            } catch(_) {}
+        }
+
+        resetBtn.addEventListener('click', resetAll);
+        completeBtn.addEventListener('click', completeRound);
+
+        let resizeTO;
+        window.addEventListener('resize', ()=>{
+            clearTimeout(resizeTO);
+            resizeTO = setTimeout(resizeCanvas, 120);
+        });
+
+        // ---- Init ----
+        loadState();
+        resizeCanvas();
+        updateTimerDisplay();
+        drawMala();
+        setInterval(saveState, 8000);
+
+        console.log('✅ Mala Jaap (Optimized) — Lag reduced');
+    })();
+</script>
+</body>
+</html>
